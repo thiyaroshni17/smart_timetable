@@ -1,0 +1,131 @@
+/* Page layout aligned to Home.css tokens */
+.solver-settings {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+  min-height: calc(100dvh - 64px);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Sidebar */
+.solver-settings__aside {
+  position: sticky; top: 16px; align-self: start;
+  border-right: 1px solid var(--border);
+  padding-right: 12px;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+.solver-settings__menu { display: grid; gap: 8px; }
+.ss-menu__item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+  cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .12s ease;
+}
+.ss-menu__item:hover { background: #ffffff10; border-color: #ffffff33; }
+.ss-menu__item.is-active {
+  background: linear-gradient(180deg, var(--glass), transparent);
+  border-color: #ffffff33;
+}
+
+/* Main */
+.solver-settings__main { display: grid; gap: 14px; min-width: 0; }
+.ss-header { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.ss-title { margin: 0; font-size: 20px; }
+.ss-actions { display: inline-flex; gap: 8px; }
+
+/* Surfaces and cards */
+.ss-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.ss-surface {
+  position: relative;
+  background: linear-gradient(180deg, var(--glass), transparent);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+.ss-surface::before {
+  content: ""; position: absolute; inset: -35%;
+  background:
+    radial-gradient(40% 40% at 25% 20%, color-mix(in oklab, var(--glow-accent, #22d3ee), transparent 78%) 0%, transparent 60%),
+    radial-gradient(40% 40% at 70% 80%, color-mix(in oklab, var(--glow-accent, #22d3ee), transparent 86%) 0%, transparent 60%);
+  filter: blur(40px); opacity: .28; pointer-events: none;
+}
+
+/* Field groups */
+.ss-group {
+  display: grid; gap: 12px; padding: 12px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg-soft, #0f152a);
+}
+.ss-group__legend { margin: -6px 0 0 0; padding: 0 6px; font-size: .92rem; color: var(--muted); }
+
+/* Grids */
+.ss-grid { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(220px, 1fr)); }
+.ss-grid--two { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+.ss-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Fields */
+.ss-field { display: grid; gap: 6px; min-width: 0; }
+.ss-label { font-size: .92rem; color: var(--muted); }
+.ss-input, .ss-number, .ss-time, .ss-select, .ss-textarea {
+  width: 100%; min-width: 0; padding: 10px 12px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg-soft, #0f152a); color: var(--text);
+  outline: none; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.ss-input:focus, .ss-number:focus, .ss-time:focus, .ss-select:focus, .ss-textarea:focus {
+  border-color: color-mix(in oklab, var(--glow-accent, #22d3ee), var(--border) 30%);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--glow-accent, #22d3ee), transparent 85%), 0 0 24px color-mix(in oklab, var(--glow-accent, #22d3ee), transparent 88%);
+}
+.ss-textarea { min-height: 96px; resize: vertical; }
+
+/* Check rows */
+.ss-check {
+  display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: center;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: #ffffff08;
+}
+
+/* Inline editors for slots/breaks */
+.ss-inline { display: grid; grid-template-columns: 1fr 120px 120px auto; gap: 8px; align-items: center; }
+.ss-inline button { white-space: nowrap; }
+
+/* Buttons */
+.ss-btn {
+  padding: 10px 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+  cursor: pointer; transition: transform .12s ease, border-color .12s ease, background .12s ease;
+}
+.ss-btn:hover { transform: translateY(-1px); border-color: #ffffff33; background: #ffffff10; }
+.ss-btn--primary {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--glow-accent, #22d3ee), #ffffff 8%), var(--glow-accent, #22d3ee));
+  border-color: color-mix(in oklab, var(--glow-accent, #22d3ee), #000 10%); color: #041018;
+}
+.ss-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--glow-accent, #22d3ee), transparent 80%), 0 8px 34px color-mix(in oklab, var(--glow-accent, #22d3ee), transparent 70%);
+}
+
+/* Saved list */
+.ss-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .ss-grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+  .ss-inline { grid-template-columns: 1fr 120px 120px auto; }
+}
+@media (max-width: 760px) {
+  .solver-settings { grid-template-columns: 1fr; }
+  .solver-settings__aside {
+    position: static; border-right: none; border-bottom: 1px solid var(--border);
+    padding-bottom: 10px; display: flex; gap: 8px; overflow: auto;
+  }
+  .ss-grid { grid-template-columns: 1fr; }
+  .ss-inline { grid-template-columns: 1fr 1fr; }
+}

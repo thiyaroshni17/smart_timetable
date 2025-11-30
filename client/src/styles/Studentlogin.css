@@ -1,0 +1,84 @@
+/* Adaptable glow variables (override per page/role if needed) */
+:root {
+  --glow-accent: #22d3ee; /* cyan */
+  --glow-soft: color-mix(in oklab, var(--glow-accent), transparent 85%);
+  --glow-strong: color-mix(in oklab, var(--glow-accent), transparent 65%);
+  --glow-intensity: 0.9; /* 0..1 */
+}
+
+/* Enable per-page override via data attribute */
+.home[data-glow-accent] {
+  --glow-accent: attr(data-glow-accent color, #22d3ee);
+}
+
+/* Animated subtle gradient behind card for extra depth */
+.glow-surface {
+  position: relative;
+  background: linear-gradient(180deg, var(--glass), transparent);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.glow-surface::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(40% 40% at 30% 20%, color-mix(in oklab, var(--glow-accent), transparent 75%) 0%, transparent 60%),
+    radial-gradient(40% 40% at 70% 80%, color-mix(in oklab, var(--glow-accent), transparent 80%) 0%, transparent 60%);
+  filter: blur(40px);
+  opacity: calc(0.35 * var(--glow-intensity));
+  animation: glow-drift 26s linear infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-surface > * { position: relative; z-index: 1; }
+@keyframes glow-drift {
+  from { transform: translate3d(-2%, -1%, 0); }
+  to   { transform: translate3d(2%, 1%, 0); }
+}
+
+/* Inputs with focus glow */
+.glow-input {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 12px;
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease, background .15s ease;
+}
+.glow-input:focus {
+  border-color: var(--glow-strong);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--glow-accent), transparent 85%),
+    0 0 30px color-mix(in oklab, var(--glow-accent), transparent 90%);
+}
+
+/* Primary button glow */
+.glow-primary {
+  position: relative;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--glow-accent), #ffffff 8%), var(--glow-accent));
+  border: 1px solid var(--glow-strong);
+  color: #041018;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.25);
+}
+.glow-primary:hover:not([disabled]) {
+  filter: brightness(1.05);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--glow-accent), transparent 80%),
+    0 10px 40px color-mix(in oklab, var(--glow-accent), transparent 70%);
+}
+
+/* Secondary quick actions with outline glow on hover */
+.glow-btn {
+  border-color: color-mix(in oklab, var(--glow-accent), var(--border) 60%);
+}
+.glow-btn:hover {
+  border-color: var(--glow-strong);
+  box-shadow: 0 6px 28px color-mix(in oklab, var(--glow-accent), transparent 82%);
+}
+
+/* Banner states lightly tinted by accent */
+.banner.success { border-color: color-mix(in oklab, var(--glow-accent), #10b981 60%); color: #10b981; }
+.banner.error { border-color: color-mix(in oklab, #ef4444, transparent 45%); color: #ef4444; }

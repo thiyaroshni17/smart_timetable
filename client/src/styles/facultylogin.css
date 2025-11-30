@@ -1,0 +1,184 @@
+/* src/styles/Facultylogin.css */
+/* Matches StudentLogin visual style and uses the same utility classes seen in the login pages */
+
+/* Base layout */
+.page.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Card wrapper */
+.card {
+  background: var(--card-bg, #fff);
+  color: var(--card-fg, #111);
+  border: 1px solid var(--card-border, rgba(0,0,0,0.08));
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Typography defaults inside login cards */
+.card h2 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.card p {
+  font-size: 0.925rem;
+  color: var(--muted, #5b5b5b);
+}
+
+/* Form controls */
+.form-control {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.form-control label {
+  font-size: 0.9rem;
+  color: var(--label, #444);
+}
+
+.form-control input {
+  appearance: none;
+  border: 1px solid var(--input-border, rgba(0,0,0,0.2));
+  background: var(--input-bg, #fff);
+  color: var(--input-fg, #111);
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control input::placeholder {
+  color: var(--placeholder, #9aa1a9);
+}
+
+.form-control input:focus {
+  border-color: var(--focus, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 1px solid var(--btn-border, rgba(0,0,0,0.12));
+  background: var(--btn-bg, #f5f7fb);
+  color: var(--btn-fg, #111);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--btn-hover, #eef1f7);
+}
+
+.btn.primary {
+  background: var(--primary, #2563eb);
+  border-color: var(--primary, #2563eb);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #1e4fd7;
+  border-color: #1e4fd7;
+}
+
+.btn.secondary {
+  background: transparent;
+}
+
+.btn.danger {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
+}
+
+.btn.danger:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+/* Tabs row (if used in header toggles) */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+}
+
+.alert.success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.alert.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+/* Small responsive polish */
+@media (max-width: 520px) {
+  .card {
+    border-radius: 10px;
+    padding: 12px !important;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Light/Dark theme variables, inherited from Home.css data-theme but adding fallbacks */
+:root,
+html[data-theme="light"] {
+  --card-bg: #ffffff;
+  --card-fg: #0b0b0b;
+  --card-border: rgba(0,0,0,0.08);
+  --muted: #5b5b5b;
+
+  --input-bg: #ffffff;
+  --input-fg: #0b0b0b;
+  --input-border: rgba(0,0,0,0.2);
+  --placeholder: #9aa1a9;
+
+  --btn-bg: #f5f7fb;
+  --btn-fg: #0b0b0b;
+  --btn-border: rgba(0,0,0,0.12);
+  --btn-hover: #eef1f7;
+
+  --primary: #2563eb;
+  --focus: #3b82f6;
+}
+
+html[data-theme="dark"] {
+  --card-bg: #111418;
+  --card-fg: #f1f5f9;
+  --card-border: rgba(255,255,255,0.08);
+  --muted: #b7c0cc;
+
+  --input-bg: #0d1114;
+  --input-fg: #e5e7eb;
+  --input-border: rgba(255,255,255,0.18);
+  --placeholder: #7e8a97;
+
+  --btn-bg: #161a20;
+  --btn-fg: #e5e7eb;
+  --btn-border: rgba(255,255,255,0.12);
+  --btn-hover: #1a1f27;
+
+  --primary: #3b82f6;
+  --focus: #60a5fa;
+}

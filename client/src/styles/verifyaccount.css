@@ -1,0 +1,118 @@
+/* src/styles/verifyaccount.css */
+
+/* Accent can be overridden per page via data-glow-accent on .home */
+:root {
+  --glow-accent: #22d3ee; /* cyan */
+  --glow-soft: color-mix(in oklab, var(--glow-accent), transparent 85%);
+  --glow-strong: color-mix(in oklab, var(--glow-accent), transparent 60%);
+  --otp-size: clamp(42px, 6vw, 56px);
+  --otp-gap: clamp(8px, 2vw, 12px);
+}
+
+.home[data-glow-accent] {
+  --glow-accent: attr(data-glow-accent color, #22d3ee);
+}
+
+/* Card surface with ambient glow */
+.glow-surface {
+  position: relative;
+  background: linear-gradient(180deg, var(--glass), transparent);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+.glow-surface::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(40% 40% at 25% 25%, color-mix(in oklab, var(--glow-accent), transparent 75%) 0%, transparent 60%),
+    radial-gradient(40% 40% at 75% 75%, color-mix(in oklab, var(--glow-accent), transparent 80%) 0%, transparent 60%);
+  filter: blur(40px);
+  opacity: .35;
+  animation: glow-drift 26s linear infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-surface > * { position: relative; z-index: 1; }
+@keyframes glow-drift {
+  from { transform: translate3d(-2%, -1%, 0); }
+  to   { transform: translate3d(2%, 1%, 0); }
+}
+
+/* Inputs with focus glow */
+.glow-input {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 12px;
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease, background .15s ease;
+}
+.glow-input:focus {
+  border-color: var(--glow-strong);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--glow-accent), transparent 85%),
+    0 0 30px color-mix(in oklab, var(--glow-accent), transparent 90%);
+}
+
+/* Primary CTA glow */
+.glow-primary {
+  position: relative;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--glow-accent), #ffffff 8%), var(--glow-accent));
+  border: 1px solid var(--glow-strong);
+  color: #041018;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.25);
+}
+.glow-primary:hover:not([disabled]) {
+  filter: brightness(1.05);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--glow-accent), transparent 80%),
+    0 10px 40px color-mix(in oklab, var(--glow-accent), transparent 70%);
+}
+
+/* OTP grid alignment: centered and square boxes */
+.otp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, var(--otp-size));
+  gap: var(--otp-gap);
+  justify-content: center;
+  align-items: center;
+  margin: 8px auto 12px auto;
+  width: max-content;
+}
+.otp-box {
+  width: var(--otp-size);
+  height: var(--otp-size);
+  text-align: center;
+  font-size: clamp(18px, 3.5vw, 22px);
+  line-height: 1;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+}
+
+/* Shared banners and small UI pieces */
+.banner {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff12;
+  border: 1px solid var(--border);
+}
+.banner.success { border-color: #10b98155; color: #10b981; }
+.banner.error { border-color: #ef444455; color: #ef4444; }
+
+.login-title { margin: 0 0 6px; font-size: 20px; }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.link.small { padding: 0; border: none; color: var(--muted); }
+
+/* Responsive tweaks */
+@media (max-width: 380px) {
+  :root { --otp-size: clamp(38px, 8.5vw, 50px); }
+}
